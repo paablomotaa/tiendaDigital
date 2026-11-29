@@ -1,0 +1,52 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.iesbelen.tiendadigital.model.Usuario" %>
+<%@ page import="com.iesbelen.tiendadigital.model.Carrito" %>
+<%@ page import="com.iesbelen.tiendadigital.util.Web" %>
+<%
+    String ctx = request.getContextPath();
+    Usuario usuarioSesion = (Usuario) session.getAttribute("usuario");
+    Carrito carritoSesion = (Carrito) session.getAttribute(Carrito.ATRIBUTO);
+    int unidadesCarrito = carritoSesion == null ? 0 : carritoSesion.getTotalUnidades();
+    String flash = (String) session.getAttribute("flash");
+    if (flash != null) {
+        session.removeAttribute("flash");
+    }
+%>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= Web.esc(titulo) %> · Tienda Digital</title>
+    <link rel="stylesheet" href="<%= ctx %>/css/tienda.css">
+</head>
+<body>
+
+<header class="top">
+    <a class="marca" href="<%= ctx %>/catalogo">🛒 Tienda Digital</a>
+
+    <nav>
+        <a href="<%= ctx %>/catalogo">Catálogo</a>
+        <a href="<%= ctx %>/carrito">Carrito<% if (unidadesCarrito > 0) { %><span class="badge-carrito"><%= unidadesCarrito %></span><% } %></a>
+
+        <% if (usuarioSesion == null) { %>
+            <a href="<%= ctx %>/login">Iniciar sesión</a>
+            <a href="<%= ctx %>/registro">Registrarse</a>
+        <% } else { %>
+            <span class="saludo">Hola, <%= Web.esc(usuarioSesion.getUsuario()) %></span>
+            <a href="<%= ctx %>/mis-pedidos">Mis pedidos</a>
+            <% if (usuarioSesion.isAdministrador()) { %>
+                <a href="<%= ctx %>/tienda">Administración</a>
+            <% } %>
+            <form class="inline" action="<%= ctx %>/logout" method="post">
+                <button type="submit" class="enlace" style="color:#e5e7eb">Cerrar sesión</button>
+            </form>
+        <% } %>
+    </nav>
+</header>
+
+<% if (flash != null) { %>
+    <div class="flash"><%= Web.esc(flash) %></div>
+<% } %>
+
+<main class="contenedor">

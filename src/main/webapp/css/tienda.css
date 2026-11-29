@@ -1,0 +1,141 @@
+:root {
+    --oscuro: #1f2933;
+    --primario: #2563eb;
+    --primario-hover: #1d4ed8;
+    --fondo: #f3f4f6;
+    --texto: #1f2933;
+    --suave: #6b7280;
+    --borde: #e5e7eb;
+    --ok: #15803d;
+    --peligro: #dc2626;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+a { color: var(--primario); }
+
+.top {
+    background: var(--oscuro);
+    color: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 60px;
+}
+
+.top .marca { color: #fff; font-size: 1.3rem; font-weight: 700; text-decoration: none; }
+.top nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.top nav a, .top nav .enlace { color: #e5e7eb; text-decoration: none; font-size: .95rem; }
+.top nav a:hover, .top nav .enlace:hover { color: #fff; text-decoration: underline; }
+.top nav .saludo { color: #9ca3af; font-size: .9rem; }
+.top .badge-carrito {
+    background: var(--primario); color: #fff; border-radius: 999px;
+    padding: 1px 8px; font-size: .8rem; margin-left: 4px;
+}
+
+form.inline { display: inline; margin: 0; }
+button.enlace { background: none; border: none; cursor: pointer; font: inherit; padding: 0; }
+
+.contenedor { width: min(1100px, 92%); margin: 32px auto; }
+
+.flash {
+    width: min(1100px, 92%); margin: 18px auto 0; padding: 12px 16px;
+    background: #dbeafe; border: 1px solid #93c5fd; border-radius: 8px; color: #1e3a8a;
+}
+.flash.error { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+
+h1, h2 { margin-top: 0; }
+
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 24px;
+}
+.hero h1 { margin-bottom: 6px; }
+.hero p { margin: 0; color: #dbeafe; }
+
+.filtros { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+.chip {
+    padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--borde);
+    color: var(--texto); text-decoration: none; font-size: .9rem;
+}
+.chip.activo { background: var(--primario); border-color: var(--primario); color: #fff; }
+.buscador { margin-left: auto; display: flex; gap: 6px; }
+.buscador input { padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; min-width: 200px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 20px; }
+
+.tarjeta {
+    background: #fff; border-radius: 10px; overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08); display: flex; flex-direction: column;
+}
+.tarjeta .imagen {
+    height: 120px; display: flex; align-items: center; justify-content: center;
+    font-size: 2.4rem; font-weight: 700; color: rgba(255,255,255,.95);
+}
+.cat-0 { background: #2563eb; } .cat-1 { background: #7c3aed; } .cat-2 { background: #db2777; }
+.cat-3 { background: #ea580c; } .cat-4 { background: #059669; } .cat-5 { background: #0891b2; }
+.tarjeta .cuerpo { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.tarjeta h3 { margin: 0; font-size: 1.05rem; }
+.tarjeta h3 a { color: var(--texto); text-decoration: none; }
+.tarjeta h3 a:hover { color: var(--primario); }
+.tarjeta .desc { color: var(--suave); font-size: .9rem; flex: 1; }
+.precio { font-size: 1.25rem; font-weight: 700; }
+.stock { font-size: .82rem; color: var(--ok); }
+.stock.bajo { color: #b45309; }
+.stock.agotado { color: var(--peligro); }
+
+.boton {
+    display: inline-block; padding: 9px 16px; background: var(--primario); color: #fff;
+    border: none; border-radius: 6px; text-decoration: none; cursor: pointer; font-size: .95rem;
+}
+.boton:hover { background: var(--primario-hover); }
+.boton[disabled] { background: #9ca3af; cursor: not-allowed; }
+.boton.secundario { background: #6b7280; }
+.boton.secundario:hover { background: #4b5563; }
+.boton.peligro { background: var(--peligro); }
+.boton.pequeno { padding: 5px 10px; font-size: .85rem; }
+
+.panel { background: #fff; border-radius: 10px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.panel.estrecho { max-width: 460px; margin: 0 auto; }
+
+.campo { margin-bottom: 16px; }
+.campo label { display: block; font-weight: 600; margin-bottom: 6px; }
+.campo input, .campo select {
+    width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 1rem;
+}
+
+table.tabla { width: 100%; border-collapse: collapse; }
+table.tabla th, table.tabla td { padding: 12px; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+table.tabla th { background: var(--oscuro); color: #fff; font-weight: 600; }
+table.tabla td.num, table.tabla th.num { text-align: right; }
+.tabla-scroll { overflow-x: auto; }
+
+.cantidad-form { display: flex; gap: 6px; align-items: center; }
+.cantidad-form input { width: 70px; padding: 6px; border: 1px solid #d1d5db; border-radius: 6px; }
+
+.resumen { display: flex; justify-content: flex-end; align-items: center; gap: 24px; margin-top: 18px; flex-wrap: wrap; }
+.resumen .total { font-size: 1.4rem; font-weight: 700; }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+.estado { padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.estado.pendiente { background: #fef3c7; color: #92400e; }
+.estado.enviado { background: #dbeafe; color: #1e40af; }
+.estado.entregado { background: #dcfce7; color: #166534; }
+
+.ficha { display: grid; grid-template-columns: 280px 1fr; gap: 28px; }
+.ficha .imagen { height: 260px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 700; color: #fff; }
+@media (max-width: 720px) { .ficha { grid-template-columns: 1fr; } .buscador { margin-left: 0; } }
+
+.vacio { text-align: center; color: var(--suave); padding: 36px 0; }
+.pie { text-align: center; color: var(--suave); padding: 28px 0 40px; font-size: .9rem; }
